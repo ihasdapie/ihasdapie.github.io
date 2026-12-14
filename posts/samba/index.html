@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta lang="en">
+
+    <title>samba fun </title>
+
+    <style>img{max-width:100%}table{display:block;overflow-x:auto}.katex-display>.katex{overflow:auto hidden}#back_to_top{display:none}img[src$="profile-picture.jpg"]{width:200px}</style>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css" integrity="sha384-MlJdn/WNKDGXveldHDdyRP1R4CTHr3FeuDNfhsLPYrq2t0UBkUdK2jyTnXPEK1NQ" crossorigin="anonymous">
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.js" integrity="sha384-VQ8d8WVFw0yHhCk5E8I86oOhv48xLpnDZx5T9GogA/Y84DcCKWXDmSDfn13bzFZY" crossorigin="anonymous"></script>
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/contrib/auto-render.min.js" integrity="sha384-+XBljXPPiv+OzfbB3cVmLHf4hdUFHlWNZN5spNQ7rmHTXpd7WvJum6fIACpNNfIR" crossorigin="anonymous"
+    onload="renderMathInElement(document.body);"></script>
+
+
+    
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0ZFV4LTG2"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-B0ZFV4LTG2');
+        }
+      </script>
+
+    
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#33b884">
+<meta name="msapplication-TileColor" content="#33b884">
+<meta name="theme-color" content="#33b884">
+
+
+
+</head>
+
+<body>
+
+<div id="content">
+        
+        <section>
+            
+                <div id="toc">
+    <h4>Table of Contents</h4>
+    <aside>
+        <nav id="TableOfContents"></nav>
+    </aside>
+</div>
+
+
+
+
+
+            
+        <header>
+    <h1>samba fun</h1>
+    
+
+
+
+
+
+<div class="post-meta">
+    Date:
+    <time datetime="2023-03-10">Mar 10, 2023</time>,&nbsp;Last Modified:
+    <time datetime="2026-12-14">Dec 14, 2026</time>
+    <br>
+    
+</div>
+
+</header>
+<article>
+    <p>Short post.</p>
+<p>I wanted to repurpose an old external hard drive into a NAS and do time machine backups on it as well.
+Here&rsquo;s the <code>smb.conf</code> I used &ndash; some special stuff needs to be done to make it work with time machine.
+Mostly just adding <code>fruit:time machine = yes</code> and the accompanying parameters.</p>
+<p>One important thing to note is that your external hard drive <em>cannot be</em> formatted as any <code>FAT</code> since it doesn&rsquo;t support extended attributes which SAMBA needs to make time machine work. I used btrfs.</p>
+<div class="highlight"><div style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>[global]
+</span></span><span style="display:flex;"><span>	workgroup = WORKGROUP
+</span></span><span style="display:flex;"><span>	passdb backend = tdbsam
+</span></span><span style="display:flex;"><span>	usershare allow guests = No
+</span></span><span style="display:flex;"><span>	min protocol = SMB2
+</span></span><span style="display:flex;"><span>	ea support = yes
+</span></span><span style="display:flex;"><span>	vfs objects = fruit streams_xattr
+</span></span><span style="display:flex;"><span>	fruit:metadata = stream
+</span></span><span style="display:flex;"><span>	fruit:model = MacSamba
+</span></span><span style="display:flex;"><span>	fruit:posix_rename = yes
+</span></span><span style="display:flex;"><span>	fruit:veto_appledouble = no
+</span></span><span style="display:flex;"><span>	fruit:nfs_aces = no
+</span></span><span style="display:flex;"><span>	fruit:wipe_intentionally_left_blank_rfork = yes
+</span></span><span style="display:flex;"><span>	fruit:delete_empty_adfiles = yes
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[nas]
+</span></span><span style="display:flex;"><span>	comment = samba on suse
+</span></span><span style="display:flex;"><span>	valid users = ihasdapie
+</span></span><span style="display:flex;"><span>	path = /PATH/TO/DRIVE/nas
+</span></span><span style="display:flex;"><span>	inherit acls = Yes
+</span></span><span style="display:flex;"><span>	read only = No
+</span></span><span style="display:flex;"><span>	browsable = yes
+</span></span><span style="display:flex;"><span>	writeable = yes
+</span></span><span style="display:flex;"><span>	create mask = 0660
+</span></span><span style="display:flex;"><span>	directory mask = 0770
+</span></span><span style="display:flex;"><span>	browseable = yes
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[timemachine]
+</span></span><span style="display:flex;"><span>	comment = Time Machine
+</span></span><span style="display:flex;"><span>	vfs objects = catia fruit streams_xattr
+</span></span><span style="display:flex;"><span>	fruit:time machine = yes
+</span></span><span style="display:flex;"><span>	fruit:time machine max size = 1.0T
+</span></span><span style="display:flex;"><span>	path = /PATH/TO/DRIVE/timemachine
+</span></span><span style="display:flex;"><span>	browseable = yes
+</span></span><span style="display:flex;"><span>	writeable = yes
+</span></span><span style="display:flex;"><span>	case sensitive = true
+</span></span><span style="display:flex;"><span>	default case = lower
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Additionally, there are some caveats with the filesystem used on the external hard drive. NTFS and BTRFS and ext4, etc support xattr well, but exFAT doesn&rsquo;t (or FAT32, etc). So remove <code>streams_xattr</code> from the samba conf for that share if it is a FAT-formatted drive</p>
+<p>Right now I&rsquo;m trying to set up <a href="https://immich.app/">immich</a> on my server to replace google photos.
+But backblaze has free unlimited backup, but only for mac or windows. So what I did was set up an external drive</p>
+<div class="highlight"><div style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span> sudo mount -t cifs //ihasdapiexmac/disk0 ~/Volumes/disk0 -o username=familyfileshare,dir_mode=0777,file_mode=0777
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Not sure why i can&rsquo;t create files without dir_mode, file_mode not set to 777</p>
+<p>Then I set up backblaze to back up that mounted drive :)</p>
+
+</article>
+
+
+        </section>
+    </div>
+<div class="footer">
+    
+    
+
+    
+    
+
+    <script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
+<div id="wcb" class="carbonbadge"></div>
+
+
+</div>
+
+</body>
+
+</html>

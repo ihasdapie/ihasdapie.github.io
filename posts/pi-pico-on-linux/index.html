@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta lang="en">
+
+    <title>interfacing with a pi pico on linux </title>
+
+    <style>img{max-width:100%}table{display:block;overflow-x:auto}.katex-display>.katex{overflow:auto hidden}#back_to_top{display:none}img[src$="profile-picture.jpg"]{width:200px}</style>
+
+    
+
+    
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0ZFV4LTG2"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-B0ZFV4LTG2');
+        }
+      </script>
+
+    
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#33b884">
+<meta name="msapplication-TileColor" content="#33b884">
+<meta name="theme-color" content="#33b884">
+
+
+
+</head>
+
+<body>
+
+<div id="content">
+        
+            <aside id="back_to_top">
+            <a href="#">Back to top</a>
+            </aside>
+        
+        <section>
+            
+        <header>
+    <h1>interfacing with a pi pico on linux</h1>
+    
+
+
+
+
+
+<div class="post-meta">
+    Date:
+    <time datetime="2022-01-27">Jan 27, 2022</time>,&nbsp;Last Modified:
+    <time datetime="2026-12-14">Dec 14, 2026</time>
+    <br>
+    
+    Tags &#x5b;
+    <a href="//chenbrian.ca/tags/engsci/">engsci</a>
+    <a href="//chenbrian.ca/tags/other/">other</a>
+    <a href="//chenbrian.ca/tags/programming/">programming</a>
+    &#x5d;
+</div>
+
+</header>
+<article>
+    <p>Needed to use a Pi Pico for one of my courses (which mandated circuitpython &hellip; for reasons unknown) and noticed that Adafruit&rsquo;s documentation for using CircuitPython with something that wasn&rsquo;t Mu Editor was not really up to par.</p>
+<ol>
+<li>Install CircuitPython by copying <code>.uf2</code> file into the Pi Pico, which can be done by just plugging it into your computer</li>
+<li><code>python3 -m pip install circuitpython-stubs</code> to get completions with your LSP of choice</li>
+<li>Connect to serial port to view <code>print</code>s and logging info</li>
+</ol>
+<ul>
+<li>find the appropriate port with <code>ls /dev/ttyACM*</code></li>
+<li>connect using GNU <code>screen</code> or whatever you like to use
+<ul>
+<li>e.x. <code>screen /dev/ttyACM0 115200</code></li>
+<li>If you get a permissions error, add <code>sudo</code> or add yourself to the appropriate group</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+
+        </section>
+    </div>
+<div class="footer">
+    
+    
+
+    
+    
+
+    <script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
+<div id="wcb" class="carbonbadge"></div>
+
+
+</div>
+
+</body>
+
+</html>
